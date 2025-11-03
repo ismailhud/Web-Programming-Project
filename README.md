@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-
 # 🚗 Web Programming Project: Ismail Huduti
 
 A comprehensive web-based parking management system built for efficient parking space allocation and management at Burch University.
@@ -121,7 +119,6 @@ The system includes 5 main entities as documented in `DATABASE_SCHEMA.md`:
 - Database Design: ✅ Complete  
 - Bootstrap Framework: ✅ Complete
 - Project Organization: ✅ Complete
-- Git Repository: ❌ Missing
 
 ## 🚀 Getting Started
 
@@ -191,55 +188,6 @@ Fully responsive design optimized for:
 
 A comprehensive web-based parking management system built with modern web technologies. This system allows users to manage parking zones, spots, reservations, vehicles, and user accounts through an intuitive single-page application (SPA) interface.
 
-## Features
-
-- **User Management**: Registration, login, and profile management for customers and administrators
-- **Zone Management**: Create and manage parking zones with different types and pricing
-- **Spot Management**: Individual parking spot tracking with status updates
-- **Reservation System**: Real-time parking spot reservations with time-based pricing
-- **Vehicle Management**: Register and manage multiple vehicles per user
-- **Dashboard**: Real-time overview of parking statistics and recent activity
-- **Responsive Design**: Mobile-friendly interface that works on all devices
-
-## Project Structure
-
-```
-Web-Programming-Project/
-├─ backend/
-│  ├─ routes/              ← API route handlers
-│  │  └─ placeholder.txt
-│  ├─ services/            ← Business logic layer
-│  │  └─ placeholder.txt
-│  └─ dao/                 ← Data Access Objects
-│     └─ placeholder.txt
-│
-├─ frontend/
-│  ├─ css/
-│  │  └─ style.css         ← Main stylesheet
-│  ├─ js/
-│  │  └─ main.js           ← SPA JavaScript functionality
-│  ├─ assets/
-│  │  └─ images/           ← Logos & static images
-│  └─ views/
-│     ├─ index.html        ← SPA shell (loads CSS/JS once)
-│     ├─ dashboard.html    ← Dashboard page
-│     ├─ login.html        ← Login page
-│     ├─ register.html     ← Registration page
-│     ├─ zones.html        ← Zone management
-│     ├─ spots.html        ← Parking spot management
-│     ├─ reservations.html ← Reservation management
-│     ├─ vehicles.html     ← Vehicle management
-│     └─ users.html        ← User management (admin)
-│
-├─ ERD.md                  ← Database schema design
-├─ README.md               ← Project documentation
-├─ .gitignore             ← Git ignore rules
-├─ .htaccess              ← Apache URL rewriting rules
-└─ Web-Programming-Project.code-workspace ← VS Code workspace
-
-```
-
-## Technology Stack
 
 ### Frontend
 - **HTML5**: Semantic markup and structure
