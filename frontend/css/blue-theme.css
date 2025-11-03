@@ -1,0 +1,545 @@
+.hero .hero-stats .stat-item .stat-icon .bi-check2-circle svg,
+.hero .hero-stats .stat-item .stat-icon .bi-check2-circle path {
+    fill: #fff !important;
+}
+.hero .hero-stats .stat-item .stat-icon .bi-check2-circle {
+    color: #fff !important;
+    fill: #fff !important;
+}
+.stat-icon .icon,
+.stat-icon i {
+    color: #fff !important;
+    fill: #fff !important;
+}
+.stat-icon .bi-check2-circle {
+    color: #fff !important;
+}
+/* Force all 'danger' (red) elements to use blue colors */
+/* Blue Theme Styles - Convert all green and red elements to blue */
+:root {
+     --bs-primary: #0d6efd;
+     --bs-primary-rgb: 13, 110, 253;
+     --bs-success: #0d6efd;
+     --bs-success-rgb: 13, 110, 253;
+     --bs-success-text-emphasis: #052c65;
+     --bs-success-bg-subtle: #cfe2ff;
+     --bs-success-border-subtle: #9ec5fe;
+     --accent-color: #0070f3;
+     --accent-hover: #0058ca;
+     --nav-hover-color: #0070f3;
+     --nav-dropdown-hover-color: #0070f3;
+
+/* Text colors - Convert green to blue */
+.btn-outline-success:focus,
+.btn-outline-success:active {
+    color: #fff !important;
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+}
+
+/* Alert styles - Convert green alerts to blue */
+.alert-success {
+    color: var(--bs-primary-text-emphasis) !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary-border-subtle) !important;
+}
+
+/* Form validation - Convert green to blue */
+.is-valid,
+.was-validated .form-control:valid {
+    border-color: var(--bs-primary) !important;
+}
+
+.valid-feedback {
+    color: var(--bs-primary) !important;
+}
+
+/* Badge styles - Convert green to blue */
+.badge.bg-success {
+    background-color: var(--bs-primary) !important;
+}
+
+/* Progress bar - Convert green to blue */
+.progress-bar.bg-success {
+    background-color: var(--bs-primary) !important;
+}
+
+/* List group - Convert green to blue */
+.list-group-item.list-group-item-success {
+    color: var(--bs-primary-text-emphasis) !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
+}
+
+/* Table styles - Convert green to blue */
+.table-success {
+    color: var(--bs-primary-text-emphasis) !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary-border-subtle) !important;
+}
+
+/* Icons - Convert green icons to blue */
+.bi-check-circle,
+.bi-check-circle-fill,
+.fa-check-circle,
+.fa-check {
+    color: var(--bs-primary) !important;
+}
+
+/* Custom project-specific overrides */
+.text-green,
+.success-text,
+.green-accent {
+    color: var(--bs-primary) !important;
+}
+
+.bg-green,
+.success-bg,
+.green-bg {
+    background-color: var(--bs-primary) !important;
+}
+
+/* Hover states for interactive elements */
+.btn-success:not(:disabled):not(.disabled):active,
+.btn-success:not(:disabled):not(.disabled).active,
+.show > .btn-success.dropdown-toggle {
+    color: #fff !important;
+    background-color: var(--accent-hover) !important;
+    border-color: var(--accent-hover) !important;
+}
+
+}
+
+/* Navigation active indicator */
+/* Force all stat icons in hero stats section to white */
+.hero .hero-stats .stat-item .stat-icon i,
+.hero .hero-stats .stat-item .stat-icon svg,
+.hero .hero-stats .stat-item .stat-icon .bi {
+  color: #fff !important;
+  fill: #fff !important;
+}
+.navmenu a:hover,
+.navmenu li:hover>a {
+    color: #0070f3 !important;
+}
+
+/* Active navigation items should have white text */
+.navmenu .active,
+.navmenu .active:focus,
+a.active,
+.nav-item .active,
+.nav-link.active {
+    color: #ffffff !important;
+    background-color: #0070f3 !important;
+    border-radius: 4px;
+    padding: 8px 16px !important;
+}
+
+/* Mobile nav toggle */
+.mobile-nav-active .mobile-nav-toggle {
+    color: #0070f3 !important;
+}
+
+/* Hero section */
+.hero .hero-btns .btn-outline:hover {
+    background: #0070f3 !important;
+    border-color: #0070f3 !important;
+}
+
+/* Icon boxes */
+.icon-box .icon {
+    color: #0070f3 !important;
+}
+
+/* Fix any green SVG/icon colors */
+.text-success {
+    color: #0070f3 !important;
+}
+
+/* Scroll to top button */
+.scroll-top {
+    background: #0070f3 !important;
+}
+
+/* Dropdown menus */
+.dropdown ul li:hover>a {
+    color: #0070f3 !important;
+}
+
+/* Fix headers in all sections */
+.section-header h2,
+.section-header p span {
+    color: #0070f3 !important;
+}
+
+/* Colored dividers and borders */
+.divider-blue,
+.border-blue {
+    border-color: #0070f3 !important;
+}
+
+/* Footer links */
+#footer .footer-links a:hover {
+    color: #0070f3 !important;
+}
+
+/* Price styling moved to consolidated pricing block at bottom */
+
+/* Active indicator in any components */
+.active-blue {
+    color: #0070f3 !important;
+    border-color: #0070f3 !important;
+}
+
+/* Hover states for links */
+a:hover {
+    color: #3291ff !important;
+    /* slightly lighter blue for hover */
+}
+
+/* For icons and decorative elements */
+i.bi-check-circle,
+i.bi-check2-circle:not(.hero .hero-stats .stat-item .stat-icon i),
+.feature-icon,
+.social-links i:hover {
+    color: #0070f3 !important;
+}
+
+/* FORCE stat icons to be white - highest specificity */
+.hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Fix any button gradients */
+.btn-gradient {
+    background: linear-gradient(to right, #0070f3, #0056b3) !important;
+}
+
+/* Form focus states */
+.form-control:focus {
+    border-color: #0070f3 !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 112, 243, 0.25) !important;
+}
+
+/* === PRICING CARDS — CLEAN, ALIGNED, WITH HOVER HIGHLIGHTS === */
+
+/* Keep services and pricing separate visually */
+#services.section {
+    margin-bottom: 0;
+}
+
+#pricing.section {
+    padding-top: 60px;
+}
+
+/* General layout & equal heights */
+.pricing .row.gy-4 {
+    align-items: stretch;
+}
+
+.pricing .pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 40px 30px;
+    border-radius: 15px;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+    background-color: var(--surface-color);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+    will-change: transform, box-shadow, border-color, background-color;
+    overflow: hidden;
+}
+
+/* Header & price alignment (fixes "Student" offset) */
+.pricing .pricing-header {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.pricing .pricing-header h3 {
+    margin-bottom: .5rem;
+}
+
+.pricing .price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    line-height: 1;
+}
+
+.pricing .price .currency {
+    font-size: 1.25rem;
+    font-weight: 700;
+    transform: translateY(-0.05em);
+}
+
+.pricing .price .amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pricing .price .decimal {
+    font-size: 1rem;
+    opacity: .85;
+    margin-left: -2px;
+}
+
+.pricing .price .period {
+    font-size: 1rem;
+    opacity: .75;
+    margin-left: 2px;
+}
+
+/* Feature list */
+.pricing .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 2rem;
+}
+
+.pricing .features-list li {
+    margin-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: color-mix(in srgb, var(--default-color), transparent 8%);
+}
+
+.pricing .features-list li i {
+    color: var(--accent-color);
+}
+
+.pricing .features-list li.disabled {
+    opacity: .6;
+}
+
+.pricing .features-list li.disabled i {
+    color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+/* Tier badges & premium button */
+.pricing .pricing-card .badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .18);
+}
+
+/* Per-tier accent variables (for hover glow) */
+.pricing .pricing-card.student {
+    --hi: #9ca3af;
+    --hi-soft: rgba(156, 163, 175, .14);
+}
+
+/* gray */
+.pricing .pricing-card.faculty {
+    --hi: #3b82f6;
+    --hi-soft: rgba(59, 130, 246, .14);
+}
+
+/* blue */
+.pricing .pricing-card.department {
+    --hi: #8b5cf6;
+    --hi-soft: rgba(139, 92, 246, .14);
+}
+
+/* purple */
+
+/* Hover/Focus highlight */
+.pricing .pricing-card:hover,
+.pricing .pricing-card:focus-within {
+    transform: translateY(-6px);
+    border-color: var(--hi);
+    box-shadow:
+        0 8px 24px color-mix(in srgb, var(--hi) 35%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--hi) 60%, transparent);
+    background-image: linear-gradient(180deg, var(--hi-soft), transparent 40%);
+}
+
+.pricing .pricing-card:hover .pricing-header h3,
+.pricing .pricing-card:focus-within .pricing-header h3 {
+    color: var(--hi);
+}
+
+.pricing .pricing-card .features-list i {
+    transition: color .2s ease, transform .2s ease;
+}
+
+.pricing .pricing-card:hover .features-list i,
+.pricing .pricing-card:focus-within .features-list i {
+    color: var(--hi);
+    transform: translateX(1px);
+}
+
+/* Animated edge glow */
+.pricing .pricing-card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 15px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease, filter .25s ease;
+    background: radial-gradient(120% 120% at 50% 0%,
+            color-mix(in srgb, var(--hi) 40%, transparent) 0%, transparent 60%);
+    filter: blur(10px);
+    z-index: 0;
+}
+
+.pricing .pricing-card:hover::after,
+.pricing .pricing-card:focus-within::after {
+    opacity: .9;
+}
+
+/* Buttons */
+.pricing .btn-premium {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: #fff;
+    border: none;
+}
+
+.pricing .btn-premium:hover {
+    filter: brightness(1.05);
+}
+
+/* Safety: keep Bootstrap Icons visible on dark cards */
+.pricing .features-list i[class^="bi"] {
+    display: inline-block;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .pricing .pricing-card,
+    .pricing .pricing-card::after {
+        transition: none;
+    }
+}
+
+.pricing .price .decimal {
+    font-size: 1rem;
+    opacity: .85;
+    margin-left: -2px;
+    /* nudges .99 in a bit so it hugs the amount */
+}
+
+.pricing .price .period {
+    font-size: 1rem;
+    opacity: .75;
+    margin-left: 2px;
+}
+
+/* Nexa-style footer */
+.footer-nexa {
+    background: var(--surface-color);
+    color: var(--default-color);
+    padding: 60px 0 30px;
+    border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    font-size: 15px;
+}
+
+.footer-nexa .icon {
+    color: var(--accent-color);
+    margin-right: 12px;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.footer-nexa h4 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: .75rem;
+}
+
+.footer-nexa .social-links {
+    display: flex;
+    gap: 24px;
+    /* Even more space between icons */
+    margin-top: 12px;
+    /* More space from the heading */
+    justify-content: flex-start;
+}
+
+.footer-nexa .social-links a {
+    width: 54px;
+    /* Even larger circle */
+    height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--default-color), transparent 75%);
+    color: color-mix(in srgb, var(--default-color), transparent 10%);
+    transition: .3s ease;
+    font-size: 24px;
+    /* Larger icons */
+    background: color-mix(in srgb, var(--accent-color), transparent 94%);
+    /* Very subtle accent tint */
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.footer-nexa .social-links a:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    transform: translateY(-3px);
+    background: color-mix(in srgb, var(--accent-color), transparent 85%);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+.footer-nexa .footer-sep {
+    margin: 28px 0 18px;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.footer-nexa .copyright {
+    color: color-mix(in srgb, var(--default-color), transparent 10%);
+}
+
+.footer-nexa .copyright a {
+    color: var(--accent-color);
+}
+
+@media (max-width: 767px) {
+    .footer-nexa {
+        padding: 40px 0 24px;
+    }
+
+    .footer-nexa .icon {
+        font-size: 24px;
+    }
+}
+
+/* Hero and About section image enhancements */
+.hero-image img,
+.about img {
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    object-fit: cover;
+}
+
+.hero-image-container {
+    position: relative;
+}
+
+.hero-image-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
+    border-radius: 16px;
+    pointer-events: none;
+}

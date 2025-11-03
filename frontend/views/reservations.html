@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Reservations - Burch University Parking</title>
+    <meta name="description" content="Manage parking reservations for Burch University">
+    <meta name="keywords" content="parking, reservations, university, booking">
+
+    <!-- Favicons -->
+    <link href="../assets/img/favicon.png" rel="icon">
+    <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Bootstrap and Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Theme CSS - same as home page -->
+    <link href="../css/main.css" rel="stylesheet">
+
+    <style>
+        /* Override CSS variables to match main.css dark theme */
+        :root {
+            --surface-color: #1f1f23;
+            --accent-color: #0070f3;
+            --heading-color: #ffffff;
+            --default-color: rgba(255, 255, 255, 0.8);
+            --contrast-color: #ffffff;
+        }
+
+        /* Force Bootstrap navbar to use white text (override navbar-light) */
+        .navbar-light .navbar-brand,
+        .navbar-light .navbar-nav .nav-link,
+        .navbar-light .navbar-nav .dropdown-toggle {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link:focus,
+        .navbar-light .navbar-nav .dropdown-toggle:hover {
+            color: #0070f3 !important;
+        }
+
+        /* Override Bootstrap dropdown styles */
+        .navbar-light .navbar-nav .dropdown-menu {
+            background-color: #1f1f23 !important;
+            border: 1px solid #333 !important;
+        }
+
+        .navbar-light .navbar-nav .dropdown-menu .dropdown-item {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .navbar-light .navbar-nav .dropdown-menu .dropdown-item:hover {
+            background-color: #333 !important;
+            color: #0070f3 !important;
+        }
+
+        /* Style Register button like home page */
+        .btn-register {
+            background-color: #0070f3 !important;
+            color: white !important;
+            padding: 0.375rem 0.75rem !important;
+            border-radius: 0.375rem !important;
+            text-decoration: none !important;
+            border: none !important;
+        }
+
+        .btn-register:hover {
+            background-color: #0056b3 !important;
+            color: white !important;
+        }
+
+        /* Reservation cards styling */
+        .reservation-card {
+            background-color: var(--surface-color) !important;
+            color: var(--contrast-color) !important;
+            border: 1px solid #333 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .reservation-card:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 25px rgba(0, 112, 243, 0.15) !important;
+        }
+
+        .reservation-form {
+            background-color: var(--surface-color) !important;
+            color: var(--contrast-color) !important;
+            border: 1px solid #333 !important;
+        }
+
+        .form-control, .form-select {
+            background-color: #2c2c30 !important;
+            border: 1px solid #444 !important;
+            color: var(--contrast-color) !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #2c2c30 !important;
+            border-color: var(--accent-color) !important;
+            color: var(--contrast-color) !important;
+            box-shadow: 0 0 0 0.2rem rgba(0, 112, 243, 0.25) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color) !important;
+            border-color: var(--accent-color) !important;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3 !important;
+            border-color: #0056b3 !important;
+        }
+    </style>
+</head>
+
+<body class="index-page">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Burch University Parking</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#services">Key Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            System
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="index.html#pricing">Pricing Plans</a></li>
+                            <li><a class="dropdown-item" href="dashboard.html">Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item active" href="reservations.html">Reservations</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html">Log In</a></li>
+                    <li class="nav-item"><a class="nav-link btn-register" href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="mb-2">Reservations</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="index.html" style="color: rgba(255,255,255,0.8);">Home</a></li>
+                                <li class="breadcrumb-item active" style="color: #0070f3;">Reservations</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservations Content -->
+        <section class="section">
+            <div class="container">
+                
+                <!-- Quick Reservation Form -->
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="reservation-form p-4 rounded">
+                            <h3 class="mb-4 text-center">
+                                <i class="bi bi-calendar-plus me-2" style="color: var(--accent-color);"></i>
+                                Make a Quick Reservation
+                            </h3>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parkingArea" class="form-label">Parking Area</label>
+                                        <select class="form-select" id="parkingArea" required>
+                                            <option value="">Select Parking Area</option>
+                                            <option value="main-campus">Main Campus Lot</option>
+                                            <option value="engineering">Engineering Building</option>
+                                            <option value="library">Library Parking</option>
+                                            <option value="sports-center">Sports Center</option>
+                                            <option value="dormitory">Dormitory Parking</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="vehicle" class="form-label">Vehicle Plate</label>
+                                        <input type="text" class="form-control" id="vehicle" placeholder="e.g., ABC-123" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="date" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="date" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="startTime" class="form-label">Start Time</label>
+                                        <input type="time" class="form-control" id="startTime" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="duration" class="form-label">Duration</label>
+                                        <select class="form-select" id="duration" required>
+                                            <option value="">Select</option>
+                                            <option value="1">1 hour</option>
+                                            <option value="2">2 hours</option>
+                                            <option value="4">4 hours</option>
+                                            <option value="8">8 hours</option>
+                                            <option value="24">Full day</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary px-4 py-2">
+                                        <i class="bi bi-check-circle me-2"></i>Reserve Parking Spot
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Reservations -->
+                <div class="row">
+                    <div class="col-12">
+                        <h3 class="mb-4">
+                            <i class="bi bi-list-check me-2" style="color: var(--accent-color);"></i>
+                            Your Current Reservations
+                        </h3>
+                        
+                        <div class="row">
+                            <!-- Reservation Card 1 -->
+                            <div class="col-lg-6 col-xl-4 mb-4">
+                                <div class="reservation-card p-4 rounded h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <span class="badge bg-success">Active</span>
+                                        <small class="text-muted">#R001</small>
+                                    </div>
+                                    <h5 class="mb-2">Main Campus Lot - Spot 15</h5>
+                                    <div class="mb-2">
+                                        <i class="bi bi-car-front me-2 text-primary"></i>
+                                        <span>BMW X5 (ABC-123)</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                        <span>Nov 2, 2025</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="bi bi-clock me-2 text-primary"></i>
+                                        <span>09:00 - 17:00 (8 hours)</span>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-primary btn-sm flex-fill">
+                                            <i class="bi bi-pencil me-1"></i>Edit
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm flex-fill">
+                                            <i class="bi bi-x-circle me-1"></i>Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reservation Card 2 -->
+                            <div class="col-lg-6 col-xl-4 mb-4">
+                                <div class="reservation-card p-4 rounded h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <span class="badge bg-warning">Upcoming</span>
+                                        <small class="text-muted">#R002</small>
+                                    </div>
+                                    <h5 class="mb-2">Engineering Building - Spot 08</h5>
+                                    <div class="mb-2">
+                                        <i class="bi bi-car-front me-2 text-primary"></i>
+                                        <span>Toyota Camry (XYZ-789)</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                        <span>Nov 3, 2025</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="bi bi-clock me-2 text-primary"></i>
+                                        <span>14:00 - 18:00 (4 hours)</span>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-primary btn-sm flex-fill">
+                                            <i class="bi bi-pencil me-1"></i>Edit
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm flex-fill">
+                                            <i class="bi bi-x-circle me-1"></i>Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reservation Card 3 -->
+                            <div class="col-lg-6 col-xl-4 mb-4">
+                                <div class="reservation-card p-4 rounded h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <span class="badge bg-secondary">Completed</span>
+                                        <small class="text-muted">#R003</small>
+                                    </div>
+                                    <h5 class="mb-2">Library Parking - Spot 12</h5>
+                                    <div class="mb-2">
+                                        <i class="bi bi-car-front me-2 text-primary"></i>
+                                        <span>Honda Civic (DEF-456)</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                        <span>Nov 1, 2025</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <i class="bi bi-clock me-2 text-primary"></i>
+                                        <span>10:00 - 12:00 (2 hours)</span>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-info btn-sm flex-fill">
+                                            <i class="bi bi-arrow-repeat me-1"></i>Book Again
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm flex-fill">
+                                            <i class="bi bi-receipt me-1"></i>Receipt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5 col-md-12 footer-info">
+                    <a href="index.html" class="logo d-flex align-items-center">
+                        <span class="sitename">Burch University Parking</span>
+                    </a>
+                    <p>Smart parking management system for Burch University. Efficient, reliable, and user-friendly parking solutions for students, faculty, and visitors.</p>
+                    <div class="social-links d-flex mt-4">
+                        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-6 footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-6 footer-links">
+                    <h4>System</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="reservations.html">Reservations</a></li>
+                        <li><a href="users.html">Users</a></li>
+                        <li><a href="spots.html">Locations</a></li>
+                        <li><a href="vehicles.html">Vehicles</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+                    <h4>Contact Us</h4>
+                    <p>Burch University</p>
+                    <p>Francuske revolucije bb</p>
+                    <p>Ilidža 71210, Sarajevo</p>
+                    <p class="mt-4"><strong>Phone:</strong> <span>+387 33 782 100</span></p>
+                    <p><strong>Email:</strong> <span>parking@burch.edu.ba</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">Burch University Parking</strong> <span>All Rights Reserved</span></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Simple Form Handling -->
+    <script>
+        // Set default date to tomorrow
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+            
+            // Set default start time to 9:00 AM
+            document.getElementById('startTime').value = '09:00';
+        });
+
+        // Simple form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Reservation request submitted! You will receive a confirmation email shortly.');
+        });
+    </script>
+    
+    <!-- SPA Router for seamless navigation -->
+    <script src="../js/spa-router.js"></script>
+
+</body>
+</html>
