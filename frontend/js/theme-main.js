@@ -1,3 +1,13 @@
+<<<<<<< HEAD
+=======
+/**
+* Template Name: Nexa
+* Template URL: https://bootstrapmade.com/nexa-bootstrap-agency-template/
+* Updated: Aug 19 2025 with Bootstrap v5.3.7
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+>>>>>>> da8b1dfc7533fb12a3017dcb61d327edeb690e56
 
 (function() {
   "use strict";
