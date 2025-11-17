@@ -1,0 +1,904 @@
+openapi: 3.0.0
+info:
+  title: Burch University Parking Management System API
+  description: |
+    Complete REST API for managing parking facilities at Burch University.
+    
+    Features:
+    - User management (students, staff, admin)
+    - Parking zone and spot management
+    - Vehicle registration
+    - Reservation system with conflict detection
+    
+    **Milestone 3 Implementation**
+    - Full CRUD operations for all 5 entities
+    - Business logic layer with validation
+    - FlightPHP presentation layer
+  version: 1.0.0
+  contact:
+    name: Burch University
+    email: support@ibu.edu.ba
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Development server
+  - url: https://api.burch-parking.edu.ba/v1
+    description: Production server
+
+tags:
+  - name: Users
+    description: User management operations
+  - name: Zones
+    description: Parking zone operations
+  - name: Spots
+    description: Parking spot operations
+  - name: Vehicles
+    description: Vehicle registration operations
+  - name: Reservations
+    description: Parking reservation operations
+  - name: Statistics
+    description: Dashboard and analytics endpoints
+
+paths:
+  # ==================== USER ENDPOINTS ====================
+  /users:
+    get:
+      tags: [Users]
+      summary: Get all users
+      description: Retrieve a list of all registered users
+      parameters:
+        - $ref: '#/components/parameters/LimitParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - in: query
+          name: role
+          schema:
+            type: string
+            enum: [student, staff, admin]
+          description: Filter by user role
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+    
+    post:
+      tags: [Users]
+      summary: Create a new user
+      description: Register a new user in the system
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /users/{id}:
+    get:
+      tags: [Users]
+      summary: Get user by ID
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/User'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    put:
+      tags: [Users]
+      summary: Update user
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    delete:
+      tags: [Users]
+      summary: Delete user
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== ZONE ENDPOINTS ====================
+  /zones:
+    get:
+      tags: [Zones]
+      summary: Get all parking zones
+      parameters:
+        - in: query
+          name: with_stats
+          schema:
+            type: boolean
+          description: Include occupancy statistics
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Zone'
+    
+    post:
+      tags: [Zones]
+      summary: Create a new parking zone
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /zones/{id}:
+    get:
+      tags: [Zones]
+      summary: Get zone by ID
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Zone'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    put:
+      tags: [Zones]
+      summary: Update zone
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneUpdate'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    delete:
+      tags: [Zones]
+      summary: Delete zone
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== SPOT ENDPOINTS ====================
+  /spots:
+    get:
+      tags: [Spots]
+      summary: Get all parking spots
+      parameters:
+        - in: query
+          name: zone_id
+          schema:
+            type: integer
+          description: Filter by zone
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [available, occupied, reserved, maintenance]
+          description: Filter by status
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Spot'
+    
+    post:
+      tags: [Spots]
+      summary: Create a new parking spot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpotCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /spots/{id}:
+    get:
+      tags: [Spots]
+      summary: Get spot by ID
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Spot'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    put:
+      tags: [Spots]
+      summary: Update spot
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpotUpdate'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    delete:
+      tags: [Spots]
+      summary: Delete spot
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== VEHICLE ENDPOINTS ====================
+  /vehicles:
+    get:
+      tags: [Vehicles]
+      summary: Get all vehicles
+      parameters:
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          description: Filter by user
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [car, motorcycle, bicycle, other]
+          description: Filter by vehicle type
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Vehicle'
+    
+    post:
+      tags: [Vehicles]
+      summary: Register a new vehicle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehicleCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /vehicles/{id}:
+    get:
+      tags: [Vehicles]
+      summary: Get vehicle by ID
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Vehicle'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    put:
+      tags: [Vehicles]
+      summary: Update vehicle
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VehicleUpdate'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    delete:
+      tags: [Vehicles]
+      summary: Delete vehicle
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== RESERVATION ENDPOINTS ====================
+  /reservations:
+    get:
+      tags: [Reservations]
+      summary: Get all reservations
+      parameters:
+        - in: query
+          name: user_id
+          schema:
+            type: integer
+          description: Filter by user
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [pending, active, completed, cancelled]
+          description: Filter by status
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+          description: Filter by start date
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Reservation'
+    
+    post:
+      tags: [Reservations]
+      summary: Create a new reservation
+      description: Create a parking reservation with conflict detection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationCreate'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Conflict - Spot already reserved for this time
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /reservations/{id}:
+    get:
+      tags: [Reservations]
+      summary: Get reservation by ID
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Reservation'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    put:
+      tags: [Reservations]
+      summary: Update reservation
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationUpdate'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    
+    delete:
+      tags: [Reservations]
+      summary: Cancel reservation
+      parameters:
+        - $ref: '#/components/parameters/IdParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Success'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== STATISTICS ENDPOINTS ====================
+  /statistics/dashboard:
+    get:
+      tags: [Statistics]
+      summary: Get dashboard statistics
+      description: Get overall system statistics for admin dashboard
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      total_users:
+                        type: integer
+                      total_zones:
+                        type: integer
+                      total_spots:
+                        type: integer
+                      available_spots:
+                        type: integer
+                      total_vehicles:
+                        type: integer
+                      active_reservations:
+                        type: integer
+
+# ==================== COMPONENTS ====================
+components:
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      description: Resource ID
+      schema:
+        type: integer
+    
+    LimitParam:
+      name: limit
+      in: query
+      description: Maximum number of items to return
+      schema:
+        type: integer
+        default: 20
+        maximum: 100
+    
+    OffsetParam:
+      name: offset
+      in: query
+      description: Number of items to skip
+      schema:
+        type: integer
+        default: 0
+
+  schemas:
+    # User Schemas
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [student, staff, admin]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    
+    UserCreate:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 100
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        role:
+          type: string
+          enum: [student, staff, admin]
+    
+    UserUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+        role:
+          type: string
+
+    # Zone Schemas
+    Zone:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        location:
+          type: string
+        capacity:
+          type: integer
+        available_spots:
+          type: integer
+        occupied_spots:
+          type: integer
+    
+    ZoneCreate:
+      type: object
+      required: [name, location, capacity]
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        capacity:
+          type: integer
+          minimum: 1
+    
+    ZoneUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        location:
+          type: string
+        capacity:
+          type: integer
+
+    # Spot Schemas
+    Spot:
+      type: object
+      properties:
+        id:
+          type: integer
+        zone_id:
+          type: integer
+        spot_number:
+          type: string
+        status:
+          type: string
+          enum: [available, occupied, reserved, maintenance]
+        zone_name:
+          type: string
+    
+    SpotCreate:
+      type: object
+      required: [zone_id, spot_number]
+      properties:
+        zone_id:
+          type: integer
+        spot_number:
+          type: string
+        status:
+          type: string
+          enum: [available, occupied, reserved, maintenance]
+          default: available
+    
+    SpotUpdate:
+      type: object
+      properties:
+        zone_id:
+          type: integer
+        spot_number:
+          type: string
+        status:
+          type: string
+
+    # Vehicle Schemas
+    Vehicle:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        plate_number:
+          type: string
+        type:
+          type: string
+          enum: [car, motorcycle, bicycle, other]
+        owner_name:
+          type: string
+    
+    VehicleCreate:
+      type: object
+      required: [user_id, plate_number, type]
+      properties:
+        user_id:
+          type: integer
+        plate_number:
+          type: string
+          pattern: '^[A-Z0-9]{2,3}-[A-Z]-[0-9]{3}$'
+        type:
+          type: string
+          enum: [car, motorcycle, bicycle, other]
+    
+    VehicleUpdate:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        plate_number:
+          type: string
+        type:
+          type: string
+
+    # Reservation Schemas
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        spot_id:
+          type: integer
+        vehicle_id:
+          type: integer
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [pending, active, completed, cancelled]
+        user_name:
+          type: string
+        spot_number:
+          type: string
+        zone_name:
+          type: string
+        plate_number:
+          type: string
+    
+    ReservationCreate:
+      type: object
+      required: [user_id, spot_id, vehicle_id, start_time, end_time]
+      properties:
+        user_id:
+          type: integer
+        spot_id:
+          type: integer
+        vehicle_id:
+          type: integer
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+    
+    ReservationUpdate:
+      type: object
+      properties:
+        spot_id:
+          type: integer
+        vehicle_id:
+          type: integer
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        status:
+          type: string
+
+    # Common Schemas
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+        data:
+          type: object
+    
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+        message:
+          type: string
+    
+    PaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+  responses:
+    Success:
+      description: Successful operation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SuccessResponse'
+    
+    Created:
+      description: Resource created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SuccessResponse'
+    
+    BadRequest:
+      description: Bad request - Invalid input
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    
+    Conflict:
+      description: Conflict - Resource already exists
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

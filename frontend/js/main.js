@@ -1,6 +1,6 @@
 /**
- * Template Name: Arsha
- * Main Template JavaScript File  
+ * Campus Parking Management - Main JavaScript
+ * Fixed for navigation and scroll behavior
  */
 
 (function() {
@@ -41,9 +41,12 @@
 
   /**
    * Navbar links active state on scroll
+   * FIXED: Check for hash links in navmenu
    */
-  let navbarlinks = select('#navmenu .scrollto', true)
+  let navbarlinks = select('#navmenu a[href^="#"]', true)
   const navbarlinksActive = () => {
+    if (!navbarlinks || navbarlinks.length === 0) return;
+    
     let position = window.scrollY + 200
     navbarlinks.forEach(navbarlink => {
       if (!navbarlink.hash) return
@@ -56,6 +59,7 @@
       }
     })
   }
+  
   window.addEventListener('load', navbarlinksActive)
   onscroll(document, navbarlinksActive)
 
@@ -64,9 +68,13 @@
    */
   const scrollto = (el) => {
     let header = select('#header')
+    if (!header) return;
+    
     let offset = header.offsetHeight
+    let element = select(el)
+    if (!element) return;
 
-    let elementPos = select(el).offsetTop
+    let elementPos = element.offsetTop
     window.scrollTo({
       top: elementPos - offset,
       behavior: 'smooth'
@@ -101,6 +109,13 @@
         backtotop.classList.remove('active')
       }
     }
+    backtotop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
     window.addEventListener('load', toggleBacktotop)
     onscroll(document, toggleBacktotop)
   }
@@ -108,35 +123,51 @@
   /**
    * Mobile nav toggle
    */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navmenu').classList.toggle('navmenu-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
+  const mobileNavToggle = select('.mobile-nav-toggle')
+  if (mobileNavToggle) {
+    on('click', '.mobile-nav-toggle', function(e) {
+      let navmenu = select('#navmenu')
+      if (navmenu) {
+        navmenu.classList.toggle('navmenu-mobile')
+        this.classList.toggle('bi-list')
+        this.classList.toggle('bi-x')
+      }
+    })
+  }
 
   /**
    * Mobile nav dropdowns activate
    */
   on('click', '.navmenu .dropdown > a', function(e) {
-    if (select('#navmenu').classList.contains('navmenu-mobile')) {
+    let navmenu = select('#navmenu')
+    if (navmenu && navmenu.classList.contains('navmenu-mobile')) {
       e.preventDefault()
       this.nextElementSibling.classList.toggle('dropdown-active')
     }
   }, true)
 
   /**
-   * Scroll with offset on links with a class name .scrollto
+   * Smooth scroll for hash links
+   * FIXED: Works with all # links, not just .scrollto class
    */
-  on('click', '.scrollto', function(e) {
-    if (select(this.hash)) {
+  on('click', 'a[href^="#"]', function(e) {
+    // Skip if it's a dropdown toggle or empty hash
+    if (this.classList.contains('toggle-dropdown') || this.hash === '' || this.hash === '#') {
+      return;
+    }
+
+    let targetElement = select(this.hash)
+    if (targetElement) {
       e.preventDefault()
 
       let navmenu = select('#navmenu')
-      if (navmenu.classList.contains('navmenu-mobile')) {
+      if (navmenu && navmenu.classList.contains('navmenu-mobile')) {
         navmenu.classList.remove('navmenu-mobile')
         let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
+        if (navbarToggle) {
+          navbarToggle.classList.toggle('bi-list')
+          navbarToggle.classList.toggle('bi-x')
+        }
       }
       scrollto(this.hash)
     }
@@ -148,7 +179,9 @@
   window.addEventListener('load', () => {
     if (window.location.hash) {
       if (select(window.location.hash)) {
-        scrollto(window.location.hash)
+        setTimeout(() => {
+          scrollto(window.location.hash)
+        }, 100);
       }
     }
   });
@@ -162,5 +195,8 @@
       preloader.remove()
     });
   }
+
+  // Log successful initialization
+  console.log('Main.js initialized successfully');
 
 })();

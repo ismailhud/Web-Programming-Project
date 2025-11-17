@@ -5,40 +5,27 @@
   --nav-font: "Inter", sans-serif;
 }
 
-/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+/* Global Colors */
 :root {
   --background-color: #070708;
-  /* Background color for the entire website, including individual sections */
   --default-color: rgba(255, 255, 255, 0.8);
-  /* Default color used for the majority of the text content across the entire website */
   --heading-color: #ffffff;
-  /* Color for headings, subheadings and title throughout the website */
   --accent-color: #0070f3;
-  /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --surface-color: #1f1f23;
-  /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff;
-  /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
 
-/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+/* Nav Menu Colors */
 :root {
   --nav-color: rgba(255, 255, 255, 0.8);
-  /* The default color of the main navmenu links */
   --nav-hover-color: #0070f3;
-  /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #1f1f23;
-  /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #1f1f23;
-  /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
   --nav-dropdown-color: rgba(255, 255, 255, 0.8);
-  /* Used for navigation links of the dropdown items in the navigation menu. */
   --nav-dropdown-hover-color: #0070f3;
-  /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
-/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
-
+/* Color Presets */
 .light-background {
   --background-color: #1d1d1e;
   --surface-color: #37373e;
@@ -77,18 +64,14 @@ a:hover {
   text-decoration: none;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   color: var(--heading-color);
   font-family: var(--heading-font);
 }
 
-/* PHP Email Form Messages
-------------------------------*/
+/*--------------------------------------------------------------
+# PHP Email Form Messages
+--------------------------------------------------------------*/
 .php-email-form .error-message {
   display: none;
   background: var(--accent-color);
@@ -130,13 +113,8 @@ h6 {
 }
 
 @keyframes php-email-form-loading {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /*--------------------------------------------------------------
@@ -188,35 +166,22 @@ h6 {
 }
 
 @media (max-width: 1200px) {
-  .header .logo {
-    order: 1;
-  }
-
-  .header .header-social-links {
-    order: 2;
-  }
-
-  .header .navmenu {
-    order: 3;
-  }
+  .header .logo { order: 1; }
+  .header .header-social-links { order: 2; }
+  .header .navmenu { order: 3; }
 }
 
 .scrolled .header {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
-}
-
-/* Global Header on Scroll
-------------------------------*/
-.scrolled .header {
   --background-color: rgba(7, 7, 8, 0.8);
 }
 
 /*--------------------------------------------------------------
 # Navigation Menu
 --------------------------------------------------------------*/
-/* Navmenu - Desktop */
+/* Desktop Navigation */
 @media (min-width: 1200px) {
   .navmenu {
     padding: 0;
@@ -323,7 +288,7 @@ h6 {
   }
 }
 
-/* Navmenu - Mobile */
+/* Mobile Navigation */
 @media (max-width: 1199px) {
   .mobile-nav-toggle {
     color: var(--nav-color);
@@ -450,6 +415,31 @@ h6 {
   }
 }
 
+/* Navigation Register Button */
+.navmenu ul li a.btn-register {
+  background: var(--accent-color);
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 25px;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.navmenu ul li a.btn-register:hover {
+  background: color-mix(in srgb, var(--accent-color), black 15%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-color), transparent 60%);
+}
+
+/* Dropdown divider */
+.navmenu .dropdown ul li.dropdown-divider {
+  height: 1px;
+  background: color-mix(in srgb, var(--default-color), transparent 85%);
+  margin: 8px 0;
+  padding: 0;
+}
+
 /*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
@@ -537,13 +527,8 @@ h6 {
 }
 
 @keyframes animate-preloader {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /*--------------------------------------------------------------
@@ -581,7 +566,7 @@ h6 {
 }
 
 /*--------------------------------------------------------------
-# Disable aos animation delay on mobile devices
+# Disable AOS Animation Delay on Mobile
 --------------------------------------------------------------*/
 @media screen and (max-width: 768px) {
   [data-aos-delay] {
@@ -638,7 +623,6 @@ section,
 }
 
 @media (max-width: 1199px) {
-
   section,
   .section {
     scroll-margin-top: 66px;
@@ -689,7 +673,6 @@ section,
     font-size: 28px;
     margin-bottom: 15px;
   }
-
   .section-title span {
     font-size: 38px;
   }
@@ -724,10 +707,11 @@ section,
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("../img/bg/abstract-bg-3.webp");
+  /* Removed missing background image - using gradient instead */
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.05) 0%, rgba(0, 0, 0, 0.1) 100%);
   background-size: cover;
   background-position: center;
-  opacity: 0.1;
+  opacity: 0.3;
   z-index: -1;
 }
 
@@ -754,24 +738,6 @@ section,
   letter-spacing: -0.02em;
 }
 
-@media (max-width: 992px) {
-  .hero .hero-content h1 {
-    font-size: 3rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero .hero-content h1 {
-    font-size: 2.5rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero .hero-content h1 {
-    font-size: 2rem;
-  }
-}
-
 .hero .hero-content p {
   font-size: 1.25rem;
   margin-bottom: 2.5rem;
@@ -782,24 +748,11 @@ section,
   margin-right: auto;
 }
 
-@media (max-width: 768px) {
-  .hero .hero-content p {
-    font-size: 1.1rem;
-  }
-}
-
 .hero .hero-content .hero-btns {
   display: flex;
   gap: 1.5rem;
   justify-content: center;
   align-items: center;
-}
-
-@media (max-width: 576px) {
-  .hero .hero-content .hero-btns {
-    flex-direction: column;
-    gap: 1rem;
-  }
 }
 
 .hero .hero-content .hero-btns .btn {
@@ -810,13 +763,6 @@ section,
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-}
-
-@media (max-width: 576px) {
-  .hero .hero-content .hero-btns .btn {
-    width: 100%;
-    max-width: 280px;
-  }
 }
 
 .hero .hero-content .hero-btns .btn-primary {
@@ -897,38 +843,12 @@ section,
   border-radius: 50%;
 }
 
-@media (max-width: 768px) {
-  .hero .hero-image-container .hero-image .image-decoration {
-    width: 60px;
-    height: 60px;
-    top: -15px;
-    right: -15px;
-  }
-
-  .hero .hero-image-container .hero-image .image-decoration::before {
-    width: 30px;
-    height: 30px;
-  }
-}
-
+/* Hero Stats */
 .hero .hero-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2rem;
   text-align: center;
-}
-
-@media (max-width: 768px) {
-  .hero .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero .hero-stats {
-    grid-template-columns: 1fr;
-  }
 }
 
 .hero .hero-stats .stat-item {
@@ -956,40 +876,10 @@ section,
   margin: 0 auto 1rem;
 }
 
+/* Icon color fix - Single rule instead of 15+ duplicates */
 .hero .hero-stats .stat-item .stat-icon i {
   font-size: 1.5rem;
-  color: var(--contrast-color);
-}
-
-/* FORCE all stat icons to be white - nuclear option */
-.hero .hero-stats .stat-item .stat-icon i.bi-geo-alt,
-.hero .hero-stats .stat-item .stat-icon i.bi-grid-3x3-gap,
-.hero .hero-stats .stat-item .stat-icon i.bi-person-badge,
-.hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-}
-
-/* ULTIMATE OVERRIDE - Most specific possible */
-.hero .hero-stats .stat-item .stat-icon i[class*="bi-check2-circle"],
-.hero .hero-stats .stat-item .stat-icon i[class="bi bi-check2-circle"] {
-  color: white !important;
-  fill: white !important;
-  stroke: white !important;
-}
-
-/* Force any SVG paths to be white */
-.hero .hero-stats .stat-item .stat-icon i.bi-check2-circle svg,
-.hero .hero-stats .stat-item .stat-icon i.bi-check2-circle svg path {
-  fill: white !important;
-  color: white !important;
-  stroke: white !important;
-}
-
-/* FINAL BOSS BATTLE - MAXIMUM SPECIFICITY (the one that actually works) */
-html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
-  color: white !important;
-  fill: white !important;
+  color: var(--contrast-color) !important;
 }
 
 .hero .hero-stats .stat-item h3 {
@@ -1000,12 +890,6 @@ html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
   line-height: 1;
 }
 
-@media (max-width: 768px) {
-  .hero .hero-stats .stat-item h3 {
-    font-size: 2rem;
-  }
-}
-
 .hero .hero-stats .stat-item p {
   font-size: 0.95rem;
   margin-bottom: 0;
@@ -1013,27 +897,264 @@ html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
   font-weight: 500;
 }
 
+/* Hero Responsive */
 @media (max-width: 992px) {
   .hero {
     padding: 100px 0 60px;
     min-height: auto;
   }
-
   .hero .hero-content {
     margin-bottom: 3rem;
   }
-
   .hero .hero-content h1 {
+    font-size: 3rem;
     margin-bottom: 1.5rem;
   }
-
   .hero .hero-content p {
+    font-size: 1.1rem;
     margin-bottom: 2rem;
   }
-
   .hero .hero-image-container {
     margin-bottom: 3rem;
   }
+}
+
+@media (max-width: 768px) {
+  .hero .hero-content h1 { font-size: 2.5rem; }
+  .hero .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .hero .hero-stats .stat-item h3 { font-size: 2rem; }
+  .hero .hero-image-container .hero-image .image-decoration {
+    width: 60px;
+    height: 60px;
+    top: -15px;
+    right: -15px;
+  }
+  .hero .hero-image-container .hero-image .image-decoration::before {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero .hero-content h1 { font-size: 2rem; }
+  .hero .hero-content .hero-btns {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero .hero-content .hero-btns .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+  .hero .hero-stats { grid-template-columns: 1fr; }
+}
+
+/*--------------------------------------------------------------
+# Dashboard Preview Section
+--------------------------------------------------------------*/
+.dashboard-preview-section {
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 40px;
+  margin-top: 60px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.dashboard-card {
+  background: var(--background-color);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  height: 100%;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.dashboard-card .card-icon {
+  margin-bottom: 15px;
+}
+
+.dashboard-card .card-icon i {
+  font-size: 2.5rem;
+}
+
+.dashboard-card .card-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--heading-color);
+}
+
+.dashboard-card .card-label {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin-bottom: 12px;
+}
+
+.dashboard-card .badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+
+.section-subtitle {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-preview-section {
+    padding: 25px;
+    margin-top: 40px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Authentication Hub Section
+--------------------------------------------------------------*/
+.auth-card {
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 35px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  height: 100%;
+  position: relative;
+}
+
+.auth-card.featured {
+  border: 2px solid var(--accent-color);
+  transform: scale(1.02);
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.auth-card.featured:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.auth-header {
+  margin-bottom: 25px;
+}
+
+.auth-icon {
+  margin-bottom: 15px;
+}
+
+.auth-icon i {
+  font-size: 3rem;
+  color: var(--accent-color);
+}
+
+.auth-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--heading-color);
+}
+
+.auth-card .auth-header p {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin-bottom: 0;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.feature-list li {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  color: var(--default-color);
+}
+
+.feature-list li i {
+  color: var(--accent-color);
+  margin-right: 10px;
+  font-size: 1.1rem;
+}
+
+.auth-action {
+  margin-top: auto;
+}
+
+.quick-feature {
+  padding: 20px;
+}
+
+.quick-feature i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.quick-feature h6 {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--heading-color);
+}
+
+.quick-feature p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 25px;
+    margin-bottom: 20px;
+  }
+}
+
+/*--------------------------------------------------------------
+# FAQ Section
+--------------------------------------------------------------*/
+.faq-item {
+  background: var(--surface-color);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.faq-item h5 {
+  color: var(--heading-color);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.faq-item p {
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.faq-item a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.faq-item a:hover {
+  text-decoration: underline;
 }
 
 /*--------------------------------------------------------------
@@ -1373,7 +1494,6 @@ html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
   .contact .contact-info-panel {
     padding: 30px 25px;
   }
-
   .contact .form-container {
     padding: 30px 25px;
   }
@@ -1383,444 +1503,4 @@ html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle {
   .contact .social-links-panel .social-icons {
     flex-wrap: wrap;
   }
-}
-
-/*--------------------------------------------------------------
-# Starter Section Section
---------------------------------------------------------------*/
-
-/* 🎯 ULTIMATE ICON FIX - ABSOLUTELY FINAL OVERRIDE (PLACED LAST TO WIN CSS CASCADE) */
-html body .hero .hero-stats .stat-item .stat-icon i.bi-check2-circle,
-html body .hero .hero-stats .stat-item .stat-icon i[class*="check2-circle"],
-html body .hero .hero-stats .stat-item .stat-icon .bi-check2-circle,
-.hero .hero-stats .stat-item .stat-icon i.bi-check2-circle[class],
-i.bi-check2-circle.hero .hero-stats .stat-item .stat-icon[class] {
-    color: white !important;
-    fill: white !important;
-    stroke: white !important;
-    -webkit-text-fill-color: white !important;
-}
-
-/* Dashboard Preview Cards */
-.dashboard-preview-section {
-    background: var(--surface-color);
-    border-radius: 20px;
-    padding: 40px;
-    margin-top: 60px;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-}
-
-.dashboard-card {
-    background: var(--background-color);
-    border-radius: 15px;
-    padding: 25px;
-    text-align: center;
-    transition: all 0.3s ease;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-    height: 100%;
-}
-
-.dashboard-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px color-mix(in srgb, var(--default-color), transparent 85%);
-}
-
-.dashboard-card .card-icon {
-    margin-bottom: 15px;
-}
-
-.dashboard-card .card-icon i {
-    font-size: 2.5rem;
-}
-
-.dashboard-card .card-number {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin-bottom: 8px;
-    color: var(--heading-color);
-}
-
-.dashboard-card .card-label {
-    font-size: 0.9rem;
-    color: color-mix(in srgb, var(--default-color), transparent 30%);
-    margin-bottom: 12px;
-}
-
-.dashboard-card .badge {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-}
-
-.section-subtitle {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--heading-color);
-    margin-bottom: 10px;
-}
-
-/* Authentication Hub Section */
-.auth-card {
-    background: var(--surface-color);
-    border-radius: 20px;
-    padding: 35px;
-    text-align: center;
-    transition: all 0.3s ease;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-    height: 100%;
-    position: relative;
-}
-
-.auth-card.featured {
-    border: 2px solid var(--accent-color);
-    transform: scale(1.02);
-}
-
-.auth-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px color-mix(in srgb, var(--default-color), transparent 85%);
-}
-
-.auth-card.featured:hover {
-    transform: translateY(-5px) scale(1.02);
-}
-
-.auth-header {
-    margin-bottom: 25px;
-}
-
-.auth-icon {
-    margin-bottom: 15px;
-}
-
-.auth-icon i {
-    font-size: 3rem;
-    color: var(--accent-color);
-}
-
-.auth-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--heading-color);
-}
-
-.auth-card .auth-header p {
-    color: color-mix(in srgb, var(--default-color), transparent 30%);
-    margin-bottom: 0;
-}
-
-.feature-list {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 25px;
-    text-align: left;
-}
-
-.feature-list li {
-    padding: 8px 0;
-    display: flex;
-    align-items: center;
-    color: var(--default-color);
-}
-
-.feature-list li i {
-    color: var(--accent-color);
-    margin-right: 10px;
-    font-size: 1.1rem;
-}
-
-.auth-action {
-    margin-top: auto;
-}
-
-.quick-feature {
-    padding: 20px;
-}
-
-.quick-feature i {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    display: block;
-}
-
-.quick-feature h6 {
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: var(--heading-color);
-}
-
-.quick-feature p {
-    font-size: 0.9rem;
-    margin-bottom: 0;
-}
-
-/* FAQ Section */
-.faq-item {
-    background: var(--surface-color);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-    transition: all 0.3s ease;
-}
-
-.faq-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--default-color), transparent 90%);
-}
-
-.faq-item h5 {
-    color: var(--heading-color);
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-.faq-item p {
-    color: color-mix(in srgb, var(--default-color), transparent 20%);
-    margin-bottom: 0;
-    line-height: 1.6;
-}
-
-.faq-item a {
-    color: var(--accent-color);
-    text-decoration: none;
-}
-
-.faq-item a:hover {
-    text-decoration: underline;
-}
-
-/* Service Stats Enhancement */
-.service-stats {
-    margin-top: 10px;
-    margin-bottom: 15px;
-}
-
-.service-stats small {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: color-mix(in srgb, var(--accent-color), transparent 20%);
-    background: color-mix(in srgb, var(--accent-color), transparent 90%);
-    padding: 4px 8px;
-    border-radius: 8px;
-    display: inline-block;
-}
-
-/* Enhanced service items for better 2025 look */
-.service-item {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.service-item:hover {
-    transform: translateY(-8px);
-}
-
-.service-item:hover .service-icon {
-    transform: scale(1.1) rotate(5deg);
-}
-
-.service-icon {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Responsive enhancements */
-@media (max-width: 768px) {
-    .dashboard-preview-section {
-        padding: 25px;
-        margin-top: 40px;
-    }
-    
-    .auth-card {
-        padding: 25px;
-        margin-bottom: 20px;
-    }
-    
-    .service-stats small {
-        font-size: 0.75rem;
-    }
-}
-
-/* Navigation Register Button Styling */
-.navmenu ul li a.btn-register {
-    background: var(--accent-color);
-    color: white !important;
-    padding: 8px 20px;
-    border-radius: 25px;
-    margin-left: 10px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-}
-
-.navmenu ul li a.btn-register:hover {
-    background: color-mix(in srgb, var(--accent-color), black 15%);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-color), transparent 60%);
-}
-
-/* Dropdown divider styling */
-.navmenu .dropdown ul li.dropdown-divider {
-    height: 1px;
-    background: color-mix(in srgb, var(--default-color), transparent 85%);
-    margin: 8px 0;
-    padding: 0;
-}
-
-/* Contact Section - Nexa Style */
-.contact .info-wrap {
-    background: white;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 15px 30px color-mix(in srgb, var(--default-color), transparent 90%);
-    height: 100%;
-}
-
-.contact .info-item {
-    padding: 20px 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
-}
-
-.contact .info-item:last-child {
-    border-bottom: none;
-}
-
-.contact .info-item i {
-    font-size: 20px;
-    color: white;
-    background: #3498db;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px;
-    margin-right: 15px;
-    margin-top: 5px;
-    flex-shrink: 0;
-}
-
-.contact .info-item h3 {
-    color: var(--heading-color);
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-
-.contact .info-item p {
-    color: color-mix(in srgb, var(--default-color), transparent 20%);
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* Map Container */
-.map-container {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 30px color-mix(in srgb, var(--default-color), transparent 90%);
-    height: 400px;
-}
-
-.map-container iframe {
-    border-radius: 20px;
-}
-
-/* Contact Form Styling */
-.contact-form-wrap {
-    background: white;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 15px 30px color-mix(in srgb, var(--default-color), transparent 90%);
-}
-
-.contact .form-group {
-    margin-bottom: 0;
-}
-
-.contact .form-control {
-    background: color-mix(in srgb, var(--default-color), transparent 96%);
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
-    border-radius: 12px;
-    padding: 15px 20px;
-    font-size: 14px;
-    color: var(--default-color);
-    transition: all 0.3s ease;
-}
-
-.contact .form-control:focus {
-    background: white;
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 90%);
-    outline: none;
-}
-
-.contact .form-control::placeholder {
-    color: color-mix(in srgb, var(--default-color), transparent 50%);
-}
-
-.contact .btn-submit {
-    background: var(--accent-color);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 15px 35px;
-    font-size: 16px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
-    text-transform: none;
-}
-
-.contact .btn-submit:hover {
-    background: color-mix(in srgb, var(--accent-color), black 15%);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color), transparent 60%);
-}
-
-.contact .btn-submit i {
-    font-size: 14px;
-    transition: transform 0.3s ease;
-}
-
-.contact .btn-submit:hover i {
-    transform: translateX(3px);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .contact .info-wrap,
-    .contact-form-wrap {
-        padding: 25px;
-        margin-bottom: 20px;
-    }
-    
-    .map-container {
-        height: 300px;
-        margin-bottom: 20px;
-    }
-}
-
-/* Force contact icon styling - more specific */
-.contact .info-item .bi {
-    font-size: 20px !important;
-    color: white !important;
-    background: #3498db !important;
-    width: 48px !important;
-    height: 48px !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    border-radius: 12px !important;
-    margin-right: 15px !important;
-    margin-top: 5px !important;
-    flex-shrink: 0 !important;
-}
-
-.contact .info-item {
-    display: flex !important;
-    align-items: flex-start !important;
-    padding: 20px 0 !important;
-    border-bottom: 1px solid #eee !important;
 }

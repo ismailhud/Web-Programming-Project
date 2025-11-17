@@ -399,6 +399,94 @@ i.bi-check2-circle:not(.hero .hero-stats .stat-item .stat-icon i),
     z-index: 0;
 }
 
+/* ===============================
+   Contact Section - Nexa Style
+   =============================== */
+
+/* Contact Information Wrap - Dark Blue Card */
+.contact .info-wrap {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    box-shadow: 0 15px 30px rgba(30, 58, 95, 0.4) !important;
+    border: 1px solid rgba(30, 58, 95, 0.3) !important;
+    height: 100%;
+}
+
+/* Contact Info Items */
+.contact .info-item {
+    padding: 20px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    display: flex !important;
+    align-items: flex-start !important;
+}
+
+.contact .info-item:last-child {
+    border-bottom: none !important;
+}
+
+/* Contact Icons - Blue Boxes */
+.contact .info-item .bi,
+.contact .info-item i {
+    font-size: 20px !important;
+    color: white !important;
+    background: #2980b9 !important;
+    width: 48px !important;
+    height: 48px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 12px !important;
+    margin-right: 15px !important;
+    margin-top: 5px !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 4px 8px rgba(41, 128, 185, 0.3) !important;
+}
+
+/* Contact Headings */
+.contact .info-item h3 {
+    color: white !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Contact Text */
+.contact .info-item p {
+    color: rgba(255, 255, 255, 0.9) !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    opacity: 1 !important;
+}
+
+/* Map Container */
+.contact .map-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    height: 400px;
+}
+
+.contact .map-container iframe {
+    border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact .info-wrap {
+        padding: 30px 25px !important;
+        margin-bottom: 20px;
+    }
+    
+    .contact .map-container {
+        height: 300px;
+        margin-top: 20px;
+    }
+}
+
+
 .pricing .pricing-card:hover::after,
 .pricing .pricing-card:focus-within::after {
     opacity: .9;

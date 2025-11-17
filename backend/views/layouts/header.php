@@ -1,0 +1,3 @@
+<?php
+// Layout view
+// ...existing code from old layout.php...

@@ -20,7 +20,17 @@ Stores user information for the parking system.
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Registration date |
 | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Last update |
 
-### 2. Parking_Areas
+### 2. Vehicles
+Stores vehicle information for users.
+
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| vehicle_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique vehicle identifier |
+| user_id | INT | FOREIGN KEY REFERENCES Users(user_id) | Owner of the vehicle |
+| plate_number | VARCHAR(20) | UNIQUE, NOT NULL | Vehicle plate number |
+| type | VARCHAR(50) | NULL | Type or model of the vehicle |
+
+### 3. Parking_Areas
 Defines available parking areas on campus.
 
 | Field | Type | Constraints | Description |
@@ -33,22 +43,45 @@ Defines available parking areas on campus.
 | is_active | BOOLEAN | DEFAULT TRUE | Whether area is currently available |
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Area creation date |
 
-### 3. Reservations
+### 4. Zones
+Logical divisions within parking areas to organize spots.
+
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| zone_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique zone identifier |
+| area_id | INT | FOREIGN KEY REFERENCES Parking_Areas(area_id) | Associated parking area |
+| zone_name | VARCHAR(100) | NOT NULL | Name of the zone |
+| capacity | INT | NOT NULL, DEFAULT 0 | Total spots in the zone |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Zone creation date |
+
+### 5. Spots
+Individual parking spots within zones.
+
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| spot_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique spot identifier |
+| zone_id | INT | FOREIGN KEY REFERENCES Zones(zone_id) | Associated zone |
+| spot_number | VARCHAR(10) | NOT NULL | Identifier for the spot within the zone |
+| status | ENUM('available', 'reserved', 'occupied') | DEFAULT 'available' | Current status of the spot |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Spot creation date |
+
+### 6. Reservations
 Stores parking reservations made by users.
 
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | reservation_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique reservation identifier |
 | user_id | INT | FOREIGN KEY REFERENCES Users(user_id) | User who made reservation |
-| area_id | INT | FOREIGN KEY REFERENCES Parking_Areas(area_id) | Reserved parking area |
+| spot_id | INT | FOREIGN KEY REFERENCES Spots(spot_id) | Reserved parking spot |
+| vehicle_id | INT | FOREIGN KEY REFERENCES Vehicles(vehicle_id) | Vehicle for the reservation |
 | start_time | DATETIME | NOT NULL | Reservation start time |
 | end_time | DATETIME | NOT NULL | Reservation end time |
-| status | ENUM('pending', 'active', 'completed', 'cancelled') | DEFAULT 'pending' | Reservation status |
+| status | ENUM('active', 'completed', 'cancelled') | DEFAULT 'active' | Reservation status |
 | total_cost | DECIMAL(8,2) | DEFAULT 0.00 | Total cost of reservation |
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Reservation creation date |
 | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Last status update |
 
-### 4. System_Settings
+### 7. System_Settings
 Configuration settings for the parking system.
 
 | Field | Type | Constraints | Description |
@@ -59,7 +92,7 @@ Configuration settings for the parking system.
 | description | TEXT | NULL | Setting description |
 | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | Last update |
 
-### 5. Activity_Logs
+### 8. Activity_Logs
 Tracks important system activities and user actions.
 
 | Field | Type | Constraints | Description |
@@ -73,15 +106,31 @@ Tracks important system activities and user actions.
 
 ## Relationships
 
-1. **Users → Reservations**: One-to-Many
+1. **Users → Vehicles**: One-to-Many
+   - One user can register multiple vehicles
+   - Each vehicle belongs to one user
+
+2. **Parking_Areas → Zones**: One-to-Many
+   - One parking area can contain multiple zones
+   - Each zone belongs to one parking area
+
+3. **Zones → Spots**: One-to-Many
+   - One zone can have multiple parking spots
+   - Each spot is located in one zone
+
+4. **Users → Reservations**: One-to-Many
    - One user can have multiple reservations
    - Each reservation belongs to one user
 
-2. **Parking_Areas → Reservations**: One-to-Many
-   - One parking area can have multiple reservations
-   - Each reservation is for one parking area
+5. **Spots → Reservations**: One-to-Many
+   - One parking spot can have multiple reservations over time
+   - Each reservation is for one specific spot
 
-3. **Users → Activity_Logs**: One-to-Many
+6. **Vehicles → Reservations**: One-to-Many
+   - One vehicle can be associated with multiple reservations
+   - Each reservation is linked to one vehicle
+
+7. **Users → Activity_Logs**: One-to-Many
    - One user can have multiple activity log entries
    - Each log entry belongs to one user
 
@@ -126,6 +175,15 @@ CREATE TABLE Users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- Create Vehicles table
+CREATE TABLE Vehicles (
+    vehicle_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    plate_number VARCHAR(20) NOT NULL UNIQUE,
+    type VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE
+);
+
 -- Create Parking_Areas table
 CREATE TABLE Parking_Areas (
     area_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -137,19 +195,41 @@ CREATE TABLE Parking_Areas (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Create Zones table
+CREATE TABLE Zones (
+    zone_id INT PRIMARY KEY AUTO_INCREMENT,
+    area_id INT NOT NULL,
+    zone_name VARCHAR(100) NOT NULL,
+    capacity INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (area_id) REFERENCES Parking_Areas(area_id) ON DELETE CASCADE
+);
+
+-- Create Spots table
+CREATE TABLE Spots (
+    spot_id INT PRIMARY KEY AUTO_INCREMENT,
+    zone_id INT NOT NULL,
+    spot_number VARCHAR(10) NOT NULL,
+    status ENUM('available','reserved','occupied') NOT NULL DEFAULT 'available',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (zone_id) REFERENCES Zones(zone_id) ON DELETE CASCADE
+);
+
 -- Create Reservations table
 CREATE TABLE Reservations (
     reservation_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
-    area_id INT NOT NULL,
+    spot_id INT NOT NULL,
+    vehicle_id INT NOT NULL,
     start_time DATETIME NOT NULL,
     end_time DATETIME NOT NULL,
-    status ENUM('pending', 'active', 'completed', 'cancelled') DEFAULT 'pending',
+    status ENUM('active','completed','cancelled') NOT NULL DEFAULT 'active',
     total_cost DECIMAL(8,2) DEFAULT 0.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE CASCADE,
-    FOREIGN KEY (area_id) REFERENCES Parking_Areas(area_id) ON DELETE CASCADE
+    FOREIGN KEY (spot_id) REFERENCES Spots(spot_id) ON DELETE CASCADE,
+    FOREIGN KEY (vehicle_id) REFERENCES Vehicles(vehicle_id) ON DELETE CASCADE
 );
 
 -- Create System_Settings table
@@ -190,7 +270,7 @@ INSERT INTO System_Settings (setting_key, setting_value, description) VALUES
 
 ## Notes
 
-- This schema supports exactly 5 entities as required for Milestone 1
+- This schema supports exactly 8 entities as required for Milestone 2
 - All entities have proper primary keys and relationships
 - The system is simplified but functional for campus parking management
 - Foreign key constraints ensure data integrity

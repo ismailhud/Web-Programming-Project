@@ -129,7 +129,7 @@ The system includes 5 main entities as documented in `DATABASE_SCHEMA.md`:
 ### Quick Start
 1. Clone/download the project files
 2. Place in your web server directory (e.g., `htdocs/`)
-3. Navigate to `frontend/views/index.html`
+3. Navigate to the project root in your browser, for example: `http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/`
 4. Explore the beautiful parking management interface
 
 ### Navigation
@@ -222,8 +222,7 @@ A comprehensive web-based parking management system built with modern web techno
 
 2. **Set up the frontend**
    - Place the project in your web server directory (e.g., `htdocs` for XAMPP)
-   - Access the application via `http://localhost/IsmailHuduti/Web-Programming-Project/Web-Programming-Project/frontend/views/index.html`
-   - Alternative: `http://localhost/IsmailHuduti/Web-Programming-Project/Web-Programming-Project/` (redirects automatically via .htaccess)
+   - Access the application via `http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/`
 
 3. **Database Setup**
    - Review the ERD.md file for database schema
@@ -242,8 +241,7 @@ A comprehensive web-based parking management system built with modern web techno
 #### Development Mode
 1. Start your local web server (XAMPP, WAMP, etc.)
 2. Navigate to one of these URLs:
-   - **Main**: `http://localhost/IsmailHuduti/Web-Programming-Project/Web-Programming-Project/frontend/views/index.html`
-   - **Root**: `http://localhost/IsmailHuduti/Web-Programming-Project/Web-Programming-Project/` (auto-redirects)
+   - **Main**: `http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/`
 3. The SPA will load and you can navigate between different sections
 
 #### Features Available
@@ -251,7 +249,7 @@ A comprehensive web-based parking management system built with modern web techno
 - View the responsive design on different screen sizes
 - Explore the UI components and form layouts
 - Test the SPA routing functionality
-- Single entry point through `frontend/views/index.html`
+ - Single entry point through the project root (`index.html`) at `http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/`
 
 #### Current Implementation Status
 - ✅ **Frontend Complete**: All HTML views, CSS styling, and JavaScript SPA functionality

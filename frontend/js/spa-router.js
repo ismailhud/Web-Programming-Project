@@ -121,7 +121,7 @@ class SPARouter {
             // Update the content
             this.contentContainer.innerHTML = content;
             
-            // Update browser history
+            // Update browser history using path URLs (keep slashes as requested)
             if (pushState) {
                 const url = route === 'home' ? '/' : `/${route}`;
                 history.pushState({ route }, '', url);
@@ -199,6 +199,38 @@ class SPARouter {
         // Remove html and body tags, keep only content
         const body = doc.body;
         if (body) {
+            // Rewrite relative asset URLs (images, links, scripts) so they resolve correctly
+            // when the browser URL path changes (we keep slash-based routes).
+            try {
+                const baseForViews = this.viewsPath.replace(/\/?views\/?$/, ''); // e.g. 'frontend/'
+
+                const ATTRS = ['src', 'href'];
+                const elements = body.querySelectorAll('*');
+                elements.forEach(el => {
+                    ATTRS.forEach(attr => {
+                        if (!el.hasAttribute(attr)) return;
+                        const val = el.getAttribute(attr);
+                        if (!val) return;
+
+                        // Leave absolute URLs, hashes, mailto, and javascript: alone
+                        if (/^https?:\/\//i.test(val) || val.startsWith('/') || val.startsWith('#') || /^[a-z]+:/i.test(val)) return;
+
+                        // If value starts with '../' or './', normalize by prefixing with baseForViews
+                        if (val.startsWith('../')) {
+                            el.setAttribute(attr, baseForViews + val.replace(/^\.\.\//, ''));
+                        } else if (val.startsWith('./')) {
+                            el.setAttribute(attr, baseForViews + val.replace(/^\.\//, ''));
+                        } else {
+                            // Relative to views folder (no leading dot)
+                            el.setAttribute(attr, baseForViews + val);
+                        }
+                    });
+                });
+            } catch (err) {
+                // If rewriting fails, silently continue and return raw body
+                console.warn('Asset URL rewrite failed:', err);
+            }
+
             return body.innerHTML;
         }
         
@@ -207,7 +239,7 @@ class SPARouter {
     
     updateActiveNavigation(currentRoute) {
         // Remove all active classes
-        document.querySelectorAll('.nav-link, .dropdown-item, a[href*=".html"]').forEach(link => {
+        document.querySelectorAll('.nav-link, .dropdown-item').forEach(link => {
             link.classList.remove('active');
         });
         
@@ -217,7 +249,9 @@ class SPARouter {
             `a[href="${targetFile}"]`,
             `a[href="${this.viewsPath}${targetFile}"]`,
             `a[href="#${currentRoute}"]`,
-            `a[href="${currentRoute}.html"]`
+            `a[href="${currentRoute}.html"]`,
+            `a[href="/${currentRoute}"]`,
+            `a[href="/${currentRoute}.html"]`
         ];
         
         selectors.forEach(selector => {
