@@ -6,14 +6,18 @@ return [
         'name' => 'Burch Parking System',
     ],
     'db' => [
-        'host' => 'localhost',
-        'user' => 'root',
-        'password' => '',
-        'dbname' => 'burch_parking',
+    'host' => 'localhost',
+    'port' => 3306,  
+    'user' => 'root',
+    'password' => '',
+    'dbname' => 'burch_parking',
     ],
     'validation' => [
         'user' => [
-            'roles' => ['student', 'staff', 'admin'],
+            'name_min_length' => 2,
+            'name_max_length' => 100,
+            'password_min_length' => 6,
+            'valid_roles' => ['student', 'staff', 'admin'],
         ],
         'spot' => [
             'valid_statuses' => ['available', 'occupied', 'reserved', 'maintenance'],
@@ -25,5 +29,9 @@ return [
         'reservation' => [
             'valid_statuses' => ['pending', 'confirmed', 'cancelled'],
         ],
+    ],
+    'jwt' => [
+        'secret' => 'your-secret-key-change-this-in-production-12345',
+        'expiry' => 86400, // 24 hours
     ],
 ];

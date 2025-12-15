@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Protected Routes</title>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 50px auto; padding: 20px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; margin: 5px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+        #result { background: #f4f4f4; padding: 15px; border-radius: 4px; margin-top: 20px; white-space: pre-wrap; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🔐 Test Protected Routes</h1>
+    
+    <h2>Step 1: Login First</h2>
+    <button onclick="login()">🔑 Login as Admin</button>
+    
+    <h2>Step 2: Test Protected Routes</h2>
+    <button onclick="testMe()">GET /auth/me (Protected)</button>
+    <button onclick="testUsers()">GET /users (Auth Required)</button>
+    <button onclick="testDeleteUser()">DELETE /users/999 (Admin Only)</button>
+    <button onclick="testSpots()">GET /spots (Public)</button>
+    
+    <h3>Response:</h3>
+    <div id="result">Click login first...</div>
+
+    <script>
+        const baseUrl = 'http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/backend/api/v1';
+        let token = localStorage.getItem('token');
+
+        async function login() {
+            const response = await fetch(`${baseUrl}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: "admin@burch.edu.ba",
+                    password: "Admin123!"
+                })
+            });
+            const data = await response.json();
+            
+            if (data.success && data.data.token) {
+                token = data.data.token;
+                localStorage.setItem('token', token);
+                showResult(data, response.status);
+                console.log('Token saved:', token);
+            } else {
+                showResult(data, response.status);
+            }
+        }
+
+        async function testMe() {
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            
+            const response = await fetch(`${baseUrl}/auth/me`, {
+                method: 'GET',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            showResult(data, response.status);
+        }
+
+        async function testUsers() {
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            
+            const response = await fetch(`${baseUrl}/users`, {
+                method: 'GET',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            showResult(data, response.status);
+        }
+
+        async function testDeleteUser() {
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            
+            const response = await fetch(`${baseUrl}/users/999`, {
+                method: 'DELETE',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            showResult(data, response.status);
+        }
+
+        async function testSpots() {
+            const response = await fetch(`${baseUrl}/spots`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await response.json();
+            showResult(data, response.status);
+        }
+
+        function showResult(data, status) {
+            const resultDiv = document.getElementById('result');
+            const className = data.success ? 'success' : 'error';
+            resultDiv.innerHTML = `
+                <strong>Status: ${status}</strong>
+                <pre class="${className}">${JSON.stringify(data, null, 2)}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>

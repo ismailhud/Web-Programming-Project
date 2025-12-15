@@ -3,11 +3,21 @@ namespace App\Services;
 
 require_once __DIR__ . '/BaseService.php';
 
+use App\DAO\UserDAO;
+
 /**
  * UserService - Business logic for user management
  * Handles validation, password hashing, and user operations
  */
 class UserService extends BaseService {
+    
+    /**
+     * Constructor - Initialize UserDAO
+     */
+    public function __construct($conn, $config) {
+        $dao = new UserDAO($conn);
+        parent::__construct($dao, $config);
+    }
     
     /**
      * Get all users with optional filtering
@@ -252,6 +262,40 @@ class UserService extends BaseService {
             return $this->success($stats);
         } catch (\Exception $e) {
             return $this->error("Failed to fetch statistics: " . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Authenticate user with email and password
+     */
+    public function authenticateUser($email, $password) {
+        try {
+            $this->clearErrors();
+            
+            // Validate email format
+            if (!$this->validateEmail($email, 'Email')) {
+                return $this->error("Invalid email format");
+            }
+            
+            // Get user by email
+            $user = $this->dao->getByEmail($email);
+            
+            if (!$user) {
+                return $this->error("Invalid email or password");
+            }
+            
+            // Verify password
+            if (!password_verify($password, $user['password'])) {
+                return $this->error("Invalid email or password");
+            }
+            
+            // Remove password from response
+            unset($user['password']);
+            
+            return $this->success($user, "Authentication successful");
+            
+        } catch (\Exception $e) {
+            return $this->error("Authentication failed: " . $e->getMessage());
         }
     }
 }

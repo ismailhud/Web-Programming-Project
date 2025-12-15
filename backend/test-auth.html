@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Auth API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #result {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+        h1 { color: #333; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🔐 Authentication API Tester</h1>
+    
+    <h2>Test Endpoints:</h2>
+    <button onclick="testRegister()">📝 Register Admin User</button>
+    <button onclick="testRegisterStudent()">📝 Register Student User</button>
+    <button onclick="testLogin()">🔑 Login Admin</button>
+    <button onclick="testLoginStudent()">🔑 Login Student</button>
+    
+    <h3>Response:</h3>
+    <div id="result">Click a button to test...</div>
+
+    <script>
+        const baseUrl = 'http://localhost/IsmailHuduti/Recovered-Oct19-Files/WebProgrammingProject/backend/api/v1';
+
+        async function testRegister() {
+            showLoading();
+            try {
+                const response = await fetch(`${baseUrl}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: "Test Admin",
+                        email: "admin@burch.edu.ba",
+                        password: "Admin123!",
+                        role: "admin"
+                    })
+                });
+                const data = await response.json();
+                showResult(data, response.status);
+            } catch (error) {
+                showError(error);
+            }
+        }
+
+        async function testRegisterStudent() {
+            showLoading();
+            try {
+                const response = await fetch(`${baseUrl}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: "Test Student",
+                        email: "student@burch.edu.ba",
+                        password: "Student123!",
+                        role: "student"
+                    })
+                });
+                const data = await response.json();
+                showResult(data, response.status);
+            } catch (error) {
+                showError(error);
+            }
+        }
+
+        async function testLogin() {
+            showLoading();
+            try {
+                const response = await fetch(`${baseUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: "admin@burch.edu.ba",
+                        password: "Admin123!"
+                    })
+                });
+                const data = await response.json();
+                showResult(data, response.status);
+                
+                // Save token if login successful
+                if (data.success && data.data.token) {
+                    localStorage.setItem('token', data.data.token);
+                    console.log('Token saved:', data.data.token);
+                }
+            } catch (error) {
+                showError(error);
+            }
+        }
+
+        async function testLoginStudent() {
+            showLoading();
+            try {
+                const response = await fetch(`${baseUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: "student@burch.edu.ba",
+                        password: "Student123!"
+                    })
+                });
+                const data = await response.json();
+                showResult(data, response.status);
+            } catch (error) {
+                showError(error);
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('result').innerHTML = '⏳ Loading...';
+        }
+
+        function showResult(data, status) {
+            const resultDiv = document.getElementById('result');
+            const className = data.success ? 'success' : 'error';
+            resultDiv.innerHTML = `
+                <strong>Status: ${status}</strong>
+                <pre class="${className}">${JSON.stringify(data, null, 2)}</pre>
+            `;
+        }
+
+        function showError(error) {
+            document.getElementById('result').innerHTML = `
+                <strong class="error">Error:</strong>
+                <pre class="error">${error.message}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>
