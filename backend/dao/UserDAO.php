@@ -42,10 +42,28 @@ class UserDAO {
      */
     public function getById($id) {
         $stmt = $this->conn->prepare("SELECT * FROM Users WHERE id = ?");
+        
+        if (!$stmt) {
+            error_log("Prepare failed (getById): " . $this->conn->error);
+            return null;
+        }
+        
         $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $result = $stmt->get_result()->fetch_assoc();
-        return $result ?: null;
+        
+        if (!$stmt->execute()) {
+            error_log("Execute failed (getById): " . $stmt->error);
+            return null;
+        }
+        
+        $result = $stmt->get_result();
+        
+        if (!$result) {
+            error_log("Get result failed (getById): " . $stmt->error);
+            return null;
+        }
+        
+        $row = $result->fetch_assoc();
+        return $row ?: null;
     }
     
     /**
@@ -55,10 +73,28 @@ class UserDAO {
      */
     public function getByEmail($email) {
         $stmt = $this->conn->prepare("SELECT * FROM Users WHERE email = ? LIMIT 1");
+        
+        if (!$stmt) {
+            error_log("Prepare failed (getByEmail): " . $this->conn->error);
+            return null;
+        }
+        
         $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result()->fetch_assoc();
-        return $result ?: null;
+        
+        if (!$stmt->execute()) {
+            error_log("Execute failed (getByEmail): " . $stmt->error);
+            return null;
+        }
+        
+        $result = $stmt->get_result();
+        
+        if (!$result) {
+            error_log("Get result failed (getByEmail): " . $stmt->error);
+            return null;
+        }
+        
+        $row = $result->fetch_assoc();
+        return $row ?: null;
     }
     
     /**
@@ -78,6 +114,12 @@ class UserDAO {
         }
         
         $result = $this->conn->query($sql);
+        
+        if (!$result) {
+            error_log("Query failed (getAll): " . $this->conn->error);
+            return [];
+        }
+        
         return $result->fetch_all(MYSQLI_ASSOC);
     }
     
@@ -88,9 +130,27 @@ class UserDAO {
      */
     public function getByRole($role) {
         $stmt = $this->conn->prepare("SELECT * FROM Users WHERE role = ? ORDER BY name");
+        
+        if (!$stmt) {
+            error_log("Prepare failed (getByRole): " . $this->conn->error);
+            return [];
+        }
+        
         $stmt->bind_param("s", $role);
-        $stmt->execute();
-        return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        
+        if (!$stmt->execute()) {
+            error_log("Execute failed (getByRole): " . $stmt->error);
+            return [];
+        }
+        
+        $result = $stmt->get_result();
+        
+        if (!$result) {
+            error_log("Get result failed (getByRole): " . $stmt->error);
+            return [];
+        }
+        
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
     
     /**
@@ -143,6 +203,12 @@ class UserDAO {
      */
     public function count() {
         $result = $this->conn->query("SELECT COUNT(*) as total FROM Users");
+        
+        if (!$result) {
+            error_log("Query failed (count): " . $this->conn->error);
+            return 0;
+        }
+        
         $row = $result->fetch_assoc();
         return (int)$row['total'];
     }
@@ -161,7 +227,19 @@ class UserDAO {
             $stmt = $this->conn->prepare("SELECT id FROM Users WHERE email = ?");
             $stmt->bind_param("s", $email);
         }
-        $stmt->execute();
-        return $stmt->get_result()->num_rows > 0;
+        
+        if (!$stmt->execute()) {
+            error_log("Execute failed (emailExists): " . $stmt->error);
+            return false;
+        }
+        
+        $result = $stmt->get_result();
+        
+        if (!$result) {
+            error_log("Get result failed (emailExists): " . $stmt->error);
+            return false;
+        }
+        
+        return $result->num_rows > 0;
     }
 }

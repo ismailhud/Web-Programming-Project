@@ -226,7 +226,7 @@
                 </div>
                 <div class="col-md-7 col-lg-5 col-xl-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="login-container">
-                        <form>
+                        <form id="loginForm">
                             <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
                                 <p class="lead fw-normal mb-0 me-3" style="color: white;">Sign in with</p>
                                 <button type="button" class="btn btn-floating mx-1" title="Sign in with Google">
@@ -253,38 +253,31 @@
                             <div class="form-outline mb-4">
                                 <label class="form-label" for="loginEmail">Email address</label>
                                 <input type="email" id="loginEmail" name="email" class="form-control form-control-lg" 
-                                    placeholder="Enter a valid email address" 
-                                    style="background: rgba(255, 255, 255, 0.1); border: 1px solid #4a9eff; color: white; --bs-placeholder-color: rgba(255, 255, 255, 0.7);" />
+                                    placeholder="Enter a valid email address" required />
                             </div>
 
                             <!-- Password input -->
                             <div class="form-outline mb-3">
                                 <label class="form-label" for="loginPassword">Password</label>
                                 <input type="password" id="loginPassword" name="password" class="form-control form-control-lg" 
-                                    placeholder="Enter password" 
-                                    style="background: rgba(255, 255, 255, 0.1); border: 1px solid #4a9eff; color: white; --bs-placeholder-color: rgba(255, 255, 255, 0.7);" />
+                                    placeholder="Enter password" required />
                             </div>
 
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="form-check mb-0">
-                                    <input class="form-check-input me-2" type="checkbox" value="" id="rememberMe" 
-                                        style="background: #2d2d2d; border: 1px solid #4a9eff; width: 1.2rem; height: 1.2rem;" />
+                                    <input class="form-check-input me-2" type="checkbox" value="" id="rememberMe" />
                                     <label class="form-check-label" for="rememberMe" style="color: white; font-size: 0.95rem;">
                                         Remember me
                                     </label>
                                 </div>
-                                <a href="#!" style="color: #4a9eff; text-decoration: none; font-size: 0.95rem;" 
-                                    onmouseover="this.style.color='#00c4ef'" onmouseout="this.style.color='#4a9eff'">Forgot password?</a>
+                                <a href="#!" style="color: #4a9eff; text-decoration: none; font-size: 0.95rem;">Forgot password?</a>
                             </div>
 
                             <div class="text-center text-lg-start mt-4 pt-2">
-                                <button type="button" class="btn btn-primary btn-lg"
-                                    style="padding-left: 2.5rem; padding-right: 2.5rem; background: linear-gradient(135deg, #4a9eff, #00c4ef); border: none; transition: all 0.3s ease;"
-                                    onmouseover="this.style.background='linear-gradient(135deg, #3a8eef, #00b4df)'; this.style.transform='translateY(-2px)'"
-                                    onmouseout="this.style.background='linear-gradient(135deg, #4a9eff, #00c4ef)'; this.style.transform='translateY(0)'">Login</button>
+                                <button type="submit" id="loginBtn" class="btn btn-primary btn-lg"
+                                    style="padding-left: 2.5rem; padding-right: 2.5rem;">Login</button>
                                 <p class="small fw-bold mt-2 pt-1 mb-0" style="color: white;">Don't have an account? 
-                                    <a href="register.html" style="color: #4a9eff; text-decoration: none;"
-                                        onmouseover="this.style.color='#00c4ef'" onmouseout="this.style.color='#4a9eff'">Register</a>
+                                    <a href="register.html" style="color: #4a9eff; text-decoration: none;">Register</a>
                                 </p>
                             </div>
                         </form>
@@ -308,30 +301,46 @@
     <!-- SPA Router for seamless navigation -->
     <script src="../js/spa-router.js"></script>
 
+    <!-- Auth Manager -->
+    <script src="../js/auth.js"></script>
+
+    <!-- Login Handler -->
+    <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        // Show loading
+        loginBtn.disabled = true;
+        const originalText = loginBtn.textContent;
+        loginBtn.textContent = 'Logging in...';
+        
+        // Call login API
+        const result = await auth.login(email, password);
+        
+        if (result.success) {
+            // Success! Redirect to dashboard
+            window.location.href = 'dashboard.html';
+        } else {
+            // Show error
+            alert('Login failed: ' + (result.error || 'Please check your credentials'));
+            
+            // Reset button
+            loginBtn.disabled = false;
+            loginBtn.textContent = originalText;
+        }
+    });
+
+    // Check if already logged in
+    if (auth.isAuthenticated()) {
+        window.location.href = 'dashboard.html';
+    }
+    </script>
+
 </body>
 </html>
-<div class="page-content">
-    <div class="login-container">
-        <h1>Login</h1>
-        
-        <form id="loginForm" class="login-form">
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            
-            <div class="form-group">
-                <button type="submit" class="btn">Login</button>
-            </div>
-        </form>
-        
-        <div class="login-links">
-            <p>Don't have an account? <a href="#register">Register here</a></p>
-        </div>
-    </div>
-</div>
