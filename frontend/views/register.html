@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Register - Burch University Parking</title>
+    <meta name="description" content="Create a new Burch University parking account">
+    <meta name="keywords" content="parking, register, university, account, signup">
+
+    <!-- Favicons -->
+    <link href="../assets/img/favicon.png" rel="icon">
+    <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Bootstrap and Icons (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Theme CSS - same as home page -->
+    <link href="../css/main.css" rel="stylesheet">
+
+    <style>
+        /* Body and background to match home page exactly */
+        body {
+            background: linear-gradient(135deg, #1f1f23 0%, #2d2d2d 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Force Bootstrap navbar to use white text */
+        .navbar-light .navbar-brand,
+        .navbar-light .navbar-nav .nav-link,
+        .navbar-light .navbar-nav .dropdown-toggle {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link:focus,
+        .navbar-light .navbar-nav .dropdown-toggle:hover {
+            color: #4a9eff !important;
+        }
+
+        .navbar-light .navbar-nav .dropdown-menu {
+            background-color: #1f1f23 !important;
+            border: 1px solid #333 !important;
+        }
+
+        .navbar-light .navbar-nav .dropdown-menu .dropdown-item {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .navbar-light .navbar-nav .dropdown-menu .dropdown-item:hover {
+            background-color: #333 !important;
+            color: #4a9eff !important;
+        }
+
+        /* Register button styling */
+        .btn-register {
+            background-color: #4a9eff !important;
+            color: white !important;
+            padding: 0.375rem 0.75rem !important;
+            border-radius: 0.375rem !important;
+            text-decoration: none !important;
+            border: none !important;
+        }
+
+        .btn-register:hover {
+            background-color: #3a8eef !important;
+            color: white !important;
+        }
+
+        /* Glass morphism container exactly like home page */
+        .register-container {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(0, 196, 239, 0.2));
+            border: 2px solid #4a9eff;
+            border-radius: 20px;
+            padding: 1rem;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 50px rgba(74, 158, 255, 0.3);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Form styling exactly like home page */
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid #4a9eff !important;
+            color: white !important;
+            font-size: 0.9rem !important;
+            padding: 0.6rem 0.8rem !important;
+        }
+
+        .form-control::placeholder, .form-select option {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: #4a9eff !important;
+            color: white !important;
+            box-shadow: 0 0 0 0.2rem rgba(74, 158, 255, 0.25) !important;
+        }
+
+        .form-select option {
+            background: rgba(74, 158, 255, 0.8) !important;
+            color: white !important;
+        }
+
+        .form-label {
+            color: white !important;
+            margin-bottom: 0.4rem !important;
+            font-weight: 500 !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* Button styling exactly like home page */
+        .btn-primary {
+            background: linear-gradient(135deg, #4a9eff, #00c4ef) !important;
+            border: none !important;
+            transition: all 0.3s ease !important;
+            padding: 0.6rem 2rem !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3a8eef, #00b4df) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        /* Divider styling */
+        .register-divider {
+            display: flex;
+            align-items: center;
+            margin: 1.2rem 0;
+        }
+
+        .register-divider hr {
+            flex: 1;
+            border: none;
+            height: 1px;
+            background: #666;
+        }
+
+        .register-divider p {
+            color: white;
+            margin: 0 0.8rem;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Links styling */
+        a.register-link {
+            color: #4a9eff !important;
+            text-decoration: none !important;
+            font-size: 0.85rem !important;
+        }
+
+        a.register-link:hover {
+            color: #00c4ef !important;
+        }
+
+        /* Social buttons */
+        .btn-floating {
+            background: #4a9eff !important;
+            border: none !important;
+            width: 35px !important;
+            height: 35px !important;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem !important;
+        }
+
+        /* Form switches */
+        .form-check-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid #4a9eff !important;
+        }
+
+        .form-check-input:checked {
+            background: #4a9eff !important;
+            border-color: #4a9eff !important;
+        }
+
+        .form-check-label {
+            color: white !important;
+            font-weight: 500 !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* Adjust text sizes for smaller form */
+        .lead {
+            font-size: 1rem !important;
+        }
+
+        p.small {
+            font-size: 0.8rem !important;
+        }
+
+        h5 {
+            font-size: 1.1rem !important;
+        }
+    </style>
+</head>
+
+<body class="index-page">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Burch University Parking</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Key Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            System
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#pricing">Pricing Plans</a></li>
+                            <li><a class="dropdown-item" href="#dashboard">Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#reservations">Reservations</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="login.html">Log In</a></li>
+                    <li class="nav-item"><a class="nav-link btn-register active" href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main" style="margin-top: 2rem;">
+
+        <!-- Register Content -->
+        <div class="container h-custom">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-md-5 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw1.webp"
+                        class="img-fluid" alt="Register illustration">
+                </div>
+                <div class="col-md-7 col-lg-5 col-xl-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="register-container">
+                        <form id="registerForm">
+                            <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
+                                <p class="lead fw-normal mb-0 me-3" style="color: white;">Sign up with</p>
+                                <button type="button" class="btn btn-floating mx-1" title="Sign up with Google">
+                                    <i class="fab fa-google"></i>
+                                </button>
+                                <button type="button" class="btn btn-floating mx-1" title="Sign up with Apple">
+                                    <i class="fab fa-apple"></i>
+                                </button>
+                                <button type="button" class="btn btn-floating mx-1" title="Sign up with Microsoft">
+                                    <i class="fab fa-microsoft"></i>
+                                </button>
+                                <button type="button" class="btn btn-floating mx-1" title="Sign up with Phone">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </button>
+                            </div>
+
+                            <div class="register-divider">
+                                <hr>
+                                <p class="text-center fw-bold mx-3 mb-0">Or</p>
+                                <hr>
+                            </div>
+
+                            <!-- Name inputs -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-outline">
+                                        <label class="form-label" for="firstName">First name</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-control form-control-lg" 
+                                            placeholder="First name" required />
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-outline">
+                                        <label class="form-label" for="lastName">Last name</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-control form-control-lg" 
+                                            placeholder="Last name" required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Role select -->
+                            <div class="form-outline mb-3">
+                                <label class="form-label" for="roleSelect">Role</label>
+                                <select id="roleSelect" name="role" class="form-select form-select-lg" required>
+                                    <option value="">Select your role</option>
+                                    <option value="student">Student</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+
+                            <!-- Email input -->
+                            <div class="form-outline mb-3">
+                                <label class="form-label" for="registerEmail">Email address</label>
+                                <input type="email" id="registerEmail" name="email" class="form-control form-control-lg" 
+                                    placeholder="Enter a valid email address" required />
+                            </div>
+
+                            <!-- Password input -->
+                            <div class="form-outline mb-3">
+                                <label class="form-label" for="registerPassword">Password</label>
+                                <input type="password" id="registerPassword" name="password" class="form-control form-control-lg" 
+                                    placeholder="Enter password" required />
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="form-outline mb-4">
+                                <label class="form-label" for="confirmPassword">Confirm password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control form-control-lg" 
+                                    placeholder="Confirm password" required />
+                            </div>
+
+                            <div class="text-center text-lg-start mt-4 pt-2">
+                                <button type="submit" id="registerBtn" class="btn btn-primary btn-lg"
+                                    style="padding-left: 2.5rem; padding-right: 2.5rem;">Register</button>
+                                <p class="small fw-bold mt-2 pt-1 mb-0" style="color: white;">Already have an account? 
+                                    <a href="login.html" style="color: #4a9eff; text-decoration: none;">Login</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer dark-background">
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">Burch University Parking</strong> <span>All Rights Reserved</span></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SPA Router for seamless navigation -->
+    <script src="../js/spa-router.js"></script>
+
+    <!-- Validator Utility -->
+    <script src="../js/utils/Validator.js"></script>
+
+    <!-- Auth Manager -->
+    <script src="../js/auth.js"></script>
+
+    <!-- Register Handler -->
+    <script>
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Get form values
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const role = document.getElementById('roleSelect').value;
+        
+        // Validation
+        if (!firstName || !lastName) {
+            alert('Please enter your first and last name');
+            return;
+        }
+        
+        if (!role) {
+            alert('Please select your role');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+        }
+        
+        if (password.length < 6) {
+            alert('Password must be at least 6 characters');
+            return;
+        }
+        
+        // Combine first and last name
+        const name = `${firstName} ${lastName}`;
+        
+        // Show loading
+        registerBtn.disabled = true;
+        const originalText = registerBtn.textContent;
+        registerBtn.textContent = 'Registering...';
+        
+        // Call register API
+        const result = await auth.register(name, email, password, role);
+        
+        if (result.success) {
+            // Success! Redirect to dashboard
+            alert('Registration successful! Welcome to Burch Parking!');
+            window.location.href = 'dashboard.html';
+        } else {
+            // Show error
+            alert('Registration failed: ' + (result.error || 'Please try again'));
+            
+            // Reset button
+            registerBtn.disabled = false;
+            registerBtn.textContent = originalText;
+        }
+    });
+
+    // Check if already logged in
+    if (auth.isAuthenticated()) {
+        window.location.href = 'dashboard.html';
+    }
+    </script>
+
+</body>
+</html>

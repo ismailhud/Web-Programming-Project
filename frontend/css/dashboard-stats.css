@@ -1,0 +1,39 @@
+/* Dashboard Stats Layout - 3x2 Grid */
+.stats-card {
+    transition: all 0.3s ease !important;
+    cursor: pointer;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 10px 25px rgba(0, 112, 243, 0.15) !important;
+    border-color: var(--accent-color) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+    .stats-card {
+        width: 250px !important;
+        min-height: 200px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .stats-card {
+        width: 280px !important;
+        min-height: 220px !important;
+    }
+    
+    /* Stack vertically on mobile */
+    .stats-container > div {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+}
+
+@media (max-width: 575px) {
+    .stats-card {
+        width: 95% !important;
+        max-width: 320px !important;
+    }
+}

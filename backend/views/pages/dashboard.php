@@ -1,0 +1,3 @@
+<?php
+// Dashboard page view
+// ...existing code from old dashboard.php...
